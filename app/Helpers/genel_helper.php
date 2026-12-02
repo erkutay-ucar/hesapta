@@ -26,3 +26,13 @@ function para($tutar)
 {
     return number_format((float) $tutar, 2, ',', '.') . ' ₺';
 }
+
+function odeme_yontemi_adi($yontem)
+{
+    $yontemler = [
+        'cash' => 'Nakit',
+        'card' => 'Kart',
+    ];
+
+    return $yontemler[$yontem] ?? $yontem;
+}

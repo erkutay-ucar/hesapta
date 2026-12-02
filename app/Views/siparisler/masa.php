@@ -34,6 +34,8 @@
                         <span>Toplam</span>
                         <span><?= para($toplamTutar) ?></span>
                     </div>
+
+                    <a href="<?= site_url('masa/' . $masa['id'] . '/hesap') ?>" class="btn btn-success w-100 mt-3">Hesap / Ödeme Al</a>
                 <?php endif ?>
             </div>
         </div>
