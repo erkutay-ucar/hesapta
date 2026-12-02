@@ -17,12 +17,14 @@
             <?php $dolu = in_array($masa['id'], $doluMasaIdleri); ?>
 
             <div class="col-6 col-md-4 col-lg-3 mb-3">
-                <div class="card text-white text-center <?= $dolu ? 'bg-danger' : 'bg-success' ?>">
-                    <div class="card-body">
-                        <h5 class="card-title mb-1"><?= esc($masa['name']) ?></h5>
-                        <div><?= $dolu ? 'Dolu' : 'Boş' ?></div>
+                <a href="<?= site_url('masa/' . $masa['id']) ?>" class="text-decoration-none">
+                    <div class="card text-white text-center <?= $dolu ? 'bg-danger' : 'bg-success' ?>">
+                        <div class="card-body">
+                            <h5 class="card-title mb-1"><?= esc($masa['name']) ?></h5>
+                            <div><?= $dolu ? 'Dolu' : 'Boş' ?></div>
+                        </div>
                     </div>
-                </div>
+                </a>
             </div>
         <?php endforeach ?>
     </div>

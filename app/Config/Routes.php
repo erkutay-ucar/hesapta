@@ -30,3 +30,5 @@ $routes->get('masa-yonetimi/duzenle/(:num)', 'MasaYonetimi::duzenle/$1', ['filte
 $routes->post('masa-yonetimi/duzenle/(:num)', 'MasaYonetimi::guncelle/$1', ['filter' => ['auth', 'rol:manager']]);
 $routes->post('masa-yonetimi/durum/(:num)', 'MasaYonetimi::durumDegistir/$1', ['filter' => ['auth', 'rol:manager']]);
 $routes->post('masa-yonetimi/sil/(:num)', 'MasaYonetimi::sil/$1', ['filter' => ['auth', 'rol:manager']]);
+$routes->get('masa/(:num)', 'Siparisler::masa/$1', ['filter' => ['auth', 'rol:manager,waiter']]);
+$routes->post('masa/(:num)/siparis', 'Siparisler::kaydet/$1', ['filter' => ['auth', 'rol:manager,waiter']]);

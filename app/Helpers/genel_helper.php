@@ -21,3 +21,8 @@ function ana_sayfa_adresi($rol)
 
     return $adresler[$rol] ?? '/';
 }
+
+function para($tutar)
+{
+    return number_format((float) $tutar, 2, ',', '.') . ' ₺';
+}
