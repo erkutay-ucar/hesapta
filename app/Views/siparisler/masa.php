@@ -35,6 +35,17 @@
                         <span><?= para($toplamTutar) ?></span>
                     </div>
 
+                    <?php if ($odenenTutar > 0): ?>
+                        <div class="d-flex justify-content-between">
+                            <span>Ödenen</span>
+                            <span><?= para($odenenTutar) ?></span>
+                        </div>
+                        <div class="d-flex justify-content-between fw-bold text-danger">
+                            <span>Kalan</span>
+                            <span><?= para($toplamTutar - $odenenTutar) ?></span>
+                        </div>
+                    <?php endif ?>
+
                     <a href="<?= site_url('masa/' . $masa['id'] . '/hesap') ?>" class="btn btn-success w-100 mt-3">Hesap / Ödeme Al</a>
                 <?php endif ?>
             </div>

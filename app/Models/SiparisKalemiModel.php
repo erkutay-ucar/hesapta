@@ -9,5 +9,5 @@ class SiparisKalemiModel extends Model
     protected $table = 'order_items';
     protected $returnType = 'array';
     protected $useTimestamps = true;
-    protected $allowedFields = ['order_id', 'product_id', 'quantity', 'unit_price', 'note', 'is_cancelled'];
+    protected $allowedFields = ['order_id', 'product_id', 'quantity', 'paid_quantity', 'unit_price', 'note', 'is_cancelled'];
 }

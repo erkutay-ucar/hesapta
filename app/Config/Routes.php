@@ -33,4 +33,6 @@ $routes->post('masa-yonetimi/sil/(:num)', 'MasaYonetimi::sil/$1', ['filter' => [
 $routes->get('masa/(:num)', 'Siparisler::masa/$1', ['filter' => ['auth', 'rol:manager,waiter']]);
 $routes->post('masa/(:num)/siparis', 'Siparisler::kaydet/$1', ['filter' => ['auth', 'rol:manager,waiter']]);
 $routes->get('masa/(:num)/hesap', 'Hesap::index/$1', ['filter' => ['auth', 'rol:manager,waiter']]);
-$routes->post('masa/(:num)/odeme', 'Hesap::odemeAl/$1', ['filter' => ['auth', 'rol:manager,waiter']]);
+$routes->post('masa/(:num)/odeme', 'Hesap::kalaniOde/$1', ['filter' => ['auth', 'rol:manager,waiter']]);
+$routes->post('masa/(:num)/odeme/urun', 'Hesap::urunleriOde/$1', ['filter' => ['auth', 'rol:manager,waiter']]);
+$routes->post('masa/(:num)/odeme/bol', 'Hesap::payiOde/$1', ['filter' => ['auth', 'rol:manager,waiter']]);

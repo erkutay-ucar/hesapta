@@ -9,5 +9,5 @@ class OdemeModel extends Model
     protected $table = 'payments';
     protected $returnType = 'array';
     protected $useTimestamps = true;
-    protected $allowedFields = ['table_name', 'user_id', 'amount', 'method'];
+    protected $allowedFields = ['table_id', 'table_name', 'user_id', 'amount', 'method', 'bill_closed'];
 }

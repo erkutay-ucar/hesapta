@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\MasaModel;
+use App\Models\OdemeModel;
 use App\Models\SiparisKalemiModel;
 use App\Models\SiparisModel;
 use App\Models\UrunModel;
@@ -37,6 +38,10 @@ class Siparisler extends BaseController
             $siparisler[$sira]['kalemler'] = $kalemler;
         }
 
+        $odemeModel = new OdemeModel();
+        $odenen = $odemeModel->selectSum('amount')->where('table_id', $masa['id'])->where('bill_closed', 0)->first();
+        $odenenTutar = (float) ($odenen['amount'] ?? 0);
+
         $urunModel = new UrunModel();
         $urunler = $urunModel
             ->select('products.*, categories.name AS category_name')
@@ -52,6 +57,7 @@ class Siparisler extends BaseController
             'masa'        => $masa,
             'siparisler'  => $siparisler,
             'toplamTutar' => $toplamTutar,
+            'odenenTutar' => $odenenTutar,
             'urunler'     => $urunler,
         ]);
     }
