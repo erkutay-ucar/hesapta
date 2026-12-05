@@ -9,7 +9,7 @@
         <div class="card mb-4">
             <div class="card-header">Hesap</div>
             <div class="card-body">
-                <form method="post" action="<?= site_url('masa/' . $masa['id'] . '/odeme/urun') ?>" id="urunFormu">
+                <form method="post" action="<?= site_url('masa/' . $masa['id'] . '/odeme/urun') ?>" id="urunFormu" onsubmit="return confirm('Seçilen ürünlerin ödemesi alındı mı?');">
                     <?= csrf_field() ?>
 
                     <table class="table align-middle">
@@ -19,7 +19,7 @@
                                 <th class="text-end">Adet</th>
                                 <th class="text-end">Birim Fiyat</th>
                                 <th class="text-end">Tutar</th>
-                                <th class="text-end" style="width: 110px;">Öde</th>
+                                <th class="text-center" style="width: 190px;">Öde</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -37,9 +37,14 @@
                                     <td class="text-end"><?= esc($kalem['quantity']) ?></td>
                                     <td class="text-end"><?= para($kalem['unit_price']) ?></td>
                                     <td class="text-end"><?= para($kalem['quantity'] * $kalem['unit_price']) ?></td>
-                                    <td class="text-end">
+                                    <td>
                                         <?php if ($kalem['is_cancelled'] == 0 && $odenmemis > 0): ?>
-                                            <input type="number" name="odenecek[<?= $kalem['id'] ?>]" class="form-control form-control-sm odenecek" min="0" max="<?= $odenmemis ?>" value="0" data-fiyat="<?= esc($kalem['unit_price']) ?>">
+                                            <div class="input-group">
+                                                <button type="button" class="btn btn-outline-secondary azalt">&minus;</button>
+                                                <input type="number" name="odenecek[<?= $kalem['id'] ?>]" class="form-control text-center odenecek" min="0" max="<?= $odenmemis ?>" value="0" data-fiyat="<?= esc($kalem['unit_price']) ?>">
+                                                <button type="button" class="btn btn-outline-secondary arttir">+</button>
+                                                <button type="button" class="btn btn-outline-primary hepsi">Tümü</button>
+                                            </div>
                                         <?php endif ?>
                                     </td>
                                 </tr>
@@ -63,10 +68,15 @@
                     </table>
 
                     <div class="border rounded p-3">
-                        <strong>Seçilen ürünleri öde</strong>
-                        <div class="text-muted small mb-2">Yukarıdaki "Öde" kutularına kaç tanesinin ödeneceğini yazın.</div>
+                        <strong>Ödeme al</strong>
 
-                        <div class="mb-2">Seçilen tutar: <strong id="secilenTutar">0,00 ₺</strong></div>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div>Seçilen tutar: <strong id="secilenTutar">0,00 ₺</strong></div>
+                            <div>
+                                <button type="button" class="btn btn-outline-primary" id="tumunuSec">Tümünü Seç</button>
+                                <button type="button" class="btn btn-outline-secondary" id="temizle">Temizle</button>
+                            </div>
+                        </div>
 
                         <div class="form-check form-check-inline">
                             <input class="form-check-input" type="radio" name="method" id="urunNakit" value="cash" required>
@@ -82,7 +92,9 @@
                 </form>
             </div>
         </div>
+    </div>
 
+    <div class="col-lg-5 mb-4">
         <?php if (! empty($odemeler)): ?>
             <div class="card">
                 <div class="card-header">Bu Hesaptan Alınan Ödemeler</div>
@@ -100,61 +112,9 @@
             </div>
         <?php endif ?>
     </div>
-
-    <div class="col-lg-5 mb-4">
-        <div class="card mb-4">
-            <div class="card-header">Kalanın Tamamını Öde</div>
-            <div class="card-body">
-                <form method="post" action="<?= site_url('masa/' . $masa['id'] . '/odeme') ?>" onsubmit="return confirm('<?= esc(para($kalanTutar), 'js') ?> tutarındaki ödeme alındı mı? Masa kapatılacak.');">
-                    <?= csrf_field() ?>
-
-                    <p class="fs-3 fw-bold mb-3"><?= para($kalanTutar) ?></p>
-
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="method" id="tamNakit" value="cash" required>
-                        <label class="form-check-label" for="tamNakit">Nakit</label>
-                    </div>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="method" id="tamKart" value="card" required>
-                        <label class="form-check-label" for="tamKart">Kart</label>
-                    </div>
-
-                    <button type="submit" class="btn btn-success mt-2 w-100">Ödemeyi Al</button>
-                </form>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="card-header">Eşit Böl</div>
-            <div class="card-body">
-                <form method="post" action="<?= site_url('masa/' . $masa['id'] . '/odeme/bol') ?>">
-                    <?= csrf_field() ?>
-
-                    <label class="form-label">Kalan tutar kaç kişiye bölünecek?</label>
-                    <input type="number" name="kisi" id="kisi" class="form-control mb-2" min="1" max="20" value="2" required>
-
-                    <div class="mb-2">Bir kişinin payı: <strong id="kisiPayi"></strong></div>
-
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="method" id="bolNakit" value="cash" required>
-                        <label class="form-check-label" for="bolNakit">Nakit</label>
-                    </div>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="method" id="bolKart" value="card" required>
-                        <label class="form-check-label" for="bolKart">Kart</label>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary mt-2 w-100">Bir Kişinin Payını Al</button>
-                    <div class="text-muted small mt-2">Her kişi ödedikten sonra kalan kişi sayısını yazıp tekrar alın. Son kişi için 1 yazın.</div>
-                </form>
-            </div>
-        </div>
-    </div>
 </div>
 
 <script>
-    const kalanTutar = <?= json_encode($kalanTutar) ?>;
-
     function tlYaz(tutar) {
         return tutar.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
     }
@@ -170,17 +130,50 @@
         document.getElementById('secilenTutar').textContent = tlYaz(toplam);
     }
 
-    function kisiPayiniHesapla() {
-        const kisi = parseInt(document.getElementById('kisi').value) || 1;
-        document.getElementById('kisiPayi').textContent = tlYaz(Math.round(kalanTutar / kisi * 100) / 100);
+    function adetiAyarla(kutu, adet) {
+        const enFazla = parseInt(kutu.max);
+
+        if (adet < 0) {
+            adet = 0;
+        }
+
+        if (adet > enFazla) {
+            adet = enFazla;
+        }
+
+        kutu.value = adet;
+        secilenTutariHesapla();
     }
 
     document.querySelectorAll('.odenecek').forEach(function (kutu) {
+        const grup = kutu.parentElement;
+
+        grup.querySelector('.azalt').addEventListener('click', function () {
+            adetiAyarla(kutu, (parseInt(kutu.value) || 0) - 1);
+        });
+
+        grup.querySelector('.arttir').addEventListener('click', function () {
+            adetiAyarla(kutu, (parseInt(kutu.value) || 0) + 1);
+        });
+
+        grup.querySelector('.hepsi').addEventListener('click', function () {
+            adetiAyarla(kutu, parseInt(kutu.max));
+        });
+
         kutu.addEventListener('input', secilenTutariHesapla);
     });
 
-    document.getElementById('kisi').addEventListener('input', kisiPayiniHesapla);
-    kisiPayiniHesapla();
+    document.getElementById('tumunuSec').addEventListener('click', function () {
+        document.querySelectorAll('.odenecek').forEach(function (kutu) {
+            adetiAyarla(kutu, parseInt(kutu.max));
+        });
+    });
+
+    document.getElementById('temizle').addEventListener('click', function () {
+        document.querySelectorAll('.odenecek').forEach(function (kutu) {
+            adetiAyarla(kutu, 0);
+        });
+    });
 </script>
 
 <?= $this->endSection() ?>

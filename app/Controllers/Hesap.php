@@ -36,26 +36,6 @@ class Hesap extends BaseController
         ]);
     }
 
-    public function kalaniOde($id)
-    {
-        $masa = $this->masayiBul($id);
-
-        if (! $this->validate($this->yontemKurali())) {
-            return redirect()->to('masa/' . $masa['id'] . '/hesap')->with('hatalar', $this->validator->getErrors());
-        }
-
-        $kalemler = $this->acikKalemleriGetir($masa['id']);
-
-        if (empty($kalemler)) {
-            return redirect()->to('masa/' . $masa['id'])->with('hata', 'Bu masada açık hesap yok.');
-        }
-
-        $kalanTutar = round($this->toplamiHesapla($kalemler) - $this->odenenTutar($masa['id']), 2);
-        $yontem = $this->request->getPost('method');
-
-        return $this->odemeyiKaydet($masa, $kalanTutar, $yontem, []);
-    }
-
     public function urunleriOde($id)
     {
         $masa = $this->masayiBul($id);
@@ -100,46 +80,10 @@ class Hesap extends BaseController
         $kalanTutar = round($this->toplamiHesapla($kalemler) - $this->odenenTutar($masa['id']), 2);
 
         if ($tutar > $kalanTutar) {
-            return redirect()->to('masa/' . $masa['id'] . '/hesap')->with('hata', 'Seçilen ürünlerin tutarı (' . para($tutar) . ') kalan tutardan (' . para($kalanTutar) . ') fazla.');
+            $tutar = $kalanTutar;
         }
 
         return $this->odemeyiKaydet($masa, $tutar, $this->request->getPost('method'), $odenecekAdetler);
-    }
-
-    public function payiOde($id)
-    {
-        $masa = $this->masayiBul($id);
-
-        $kurallar = $this->yontemKurali();
-        $kurallar['kisi'] = [
-            'rules'  => 'required|is_natural_no_zero|less_than_equal_to[20]',
-            'errors' => [
-                'required'           => 'Kişi sayısını girin.',
-                'is_natural_no_zero' => 'Kişi sayısı 1 veya daha fazla olmalıdır.',
-                'less_than_equal_to' => 'Kişi sayısı en fazla 20 olabilir.',
-            ],
-        ];
-
-        if (! $this->validate($kurallar)) {
-            return redirect()->to('masa/' . $masa['id'] . '/hesap')->with('hatalar', $this->validator->getErrors());
-        }
-
-        $kalemler = $this->acikKalemleriGetir($masa['id']);
-
-        if (empty($kalemler)) {
-            return redirect()->to('masa/' . $masa['id'])->with('hata', 'Bu masada açık hesap yok.');
-        }
-
-        $kalanTutar = round($this->toplamiHesapla($kalemler) - $this->odenenTutar($masa['id']), 2);
-        $kisi = (int) $this->request->getPost('kisi');
-
-        if ($kisi === 1) {
-            $pay = $kalanTutar;
-        } else {
-            $pay = round($kalanTutar / $kisi, 2);
-        }
-
-        return $this->odemeyiKaydet($masa, $pay, $this->request->getPost('method'), []);
     }
 
     private function odemeyiKaydet($masa, $tutar, $yontem, $odenecekAdetler)
