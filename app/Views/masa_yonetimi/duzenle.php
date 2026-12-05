@@ -29,10 +29,8 @@
                     <?= csrf_field() ?>
 
                     <?php if ($masa['is_active'] == 1): ?>
-                        <p>Masa şu an <strong>aktif</strong>. Pasif yapılırsa garson ekranında görünmez.</p>
                         <button type="submit" class="btn btn-outline-secondary">Pasif Yap</button>
                     <?php else: ?>
-                        <p>Masa şu an <strong>pasif</strong>.</p>
                         <button type="submit" class="btn btn-outline-success">Aktif Yap</button>
                     <?php endif ?>
                 </form>
@@ -42,7 +40,6 @@
         <div class="card mb-4 border-danger">
             <div class="card-header">Masayı Sil</div>
             <div class="card-body">
-                <p>Masa tamamen silinir. Bu masada verilmiş eski siparişler silinmez.</p>
                 <form method="post" action="<?= site_url('masa-yonetimi/sil/' . $masa['id']) ?>" onsubmit="return confirm('Masa silinsin mi?');">
                     <?= csrf_field() ?>
                     <button type="submit" class="btn btn-danger">Masayı Sil</button>

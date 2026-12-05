@@ -29,10 +29,8 @@
                     <?= csrf_field() ?>
 
                     <?php if ($kategori['is_active'] == 1): ?>
-                        <p>Kategori şu an <strong>aktif</strong>. Pasif yapılırsa bu kategorideki ürünler sipariş ekranında görünmez.</p>
                         <button type="submit" class="btn btn-outline-secondary">Pasif Yap</button>
                     <?php else: ?>
-                        <p>Kategori şu an <strong>pasif</strong>.</p>
                         <button type="submit" class="btn btn-outline-success">Aktif Yap</button>
                     <?php endif ?>
                 </form>

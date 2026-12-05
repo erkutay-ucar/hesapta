@@ -51,10 +51,8 @@
                     <?= csrf_field() ?>
 
                     <?php if ($garson['is_active'] == 1): ?>
-                        <p>Garson şu an <strong>aktif</strong>. Pasif yapılırsa giriş yapamaz, eski siparişlerde adı görünmeye devam eder.</p>
                         <button type="submit" class="btn btn-outline-danger">Pasif Yap</button>
                     <?php else: ?>
-                        <p>Garson şu an <strong>pasif</strong> ve giriş yapamıyor.</p>
                         <button type="submit" class="btn btn-outline-success">Aktif Yap</button>
                     <?php endif ?>
                 </form>
