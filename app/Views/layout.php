@@ -4,12 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= esc($baslik ?? 'Hesapta') ?> - Hesapta</title>
+    <link rel="icon" href="<?= base_url('favicon.ico') ?>">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 <div class="d-flex" style="min-height: 100vh;">
     <div class="bg-white border-end p-3" style="width: 230px;">
-        <h4 class="mb-0">Hesapta</h4>
+        <img src="<?= base_url('img/logo.png') ?>" alt="Hesapta" class="img-fluid mb-2" style="max-width: 150px;">
         <div class="small text-muted mb-3">
             <?php if (session('restoran_adi')): ?>
                 <strong><?= esc(session('restoran_adi')) ?></strong><br>
@@ -23,6 +24,7 @@
                 <a href="<?= site_url('yonetim') ?>" class="list-group-item list-group-item-action">Ana Sayfa</a>
                 <a href="<?= site_url('masalar') ?>" class="list-group-item list-group-item-action">Masalar</a>
                 <a href="<?= site_url('masa-yonetimi') ?>" class="list-group-item list-group-item-action">Masa Yönetimi</a>
+                <a href="<?= site_url('kategoriler') ?>" class="list-group-item list-group-item-action">Kategoriler</a>
                 <a href="<?= site_url('personeller') ?>" class="list-group-item list-group-item-action">Personeller</a>
                 <a href="<?= site_url('ayarlar') ?>" class="list-group-item list-group-item-action">Ayarlar</a>
                 <a href="<?= site_url('cikis') ?>" class="list-group-item list-group-item-action text-danger">Çıkış</a>

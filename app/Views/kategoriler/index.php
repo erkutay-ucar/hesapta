@@ -1,0 +1,58 @@
+<?= $this->extend('layout') ?>
+
+<?= $this->section('icerik') ?>
+
+<a href="<?= site_url('kategoriler/ekle') ?>" class="btn btn-primary mb-3">Kategori Ekle</a>
+
+<div class="card mb-4">
+    <div class="card-header">Kategoriler</div>
+    <div class="card-body">
+        <?php if (empty($aktifKategoriler)): ?>
+            <p class="mb-0">Aktif kategori yok.</p>
+        <?php else: ?>
+            <table class="table mb-0">
+                <thead>
+                    <tr>
+                        <th>Kategori</th>
+                        <th>Ürün Sayısı</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($aktifKategoriler as $kategori): ?>
+                        <tr>
+                            <td><?= esc($kategori['name']) ?></td>
+                            <td><?= esc($kategori['urun_sayisi']) ?></td>
+                            <td class="text-end">
+                                <a href="<?= site_url('kategoriler/duzenle/' . $kategori['id']) ?>" class="btn btn-sm btn-outline-primary">Düzenle</a>
+                            </td>
+                        </tr>
+                    <?php endforeach ?>
+                </tbody>
+            </table>
+        <?php endif ?>
+    </div>
+</div>
+
+<?php if (! empty($pasifKategoriler)): ?>
+    <div class="card">
+        <div class="card-header">Pasif Kategoriler</div>
+        <div class="card-body">
+            <table class="table mb-0 text-muted">
+                <tbody>
+                    <?php foreach ($pasifKategoriler as $kategori): ?>
+                        <tr>
+                            <td><?= esc($kategori['name']) ?></td>
+                            <td><?= esc($kategori['urun_sayisi']) ?> ürün</td>
+                            <td class="text-end">
+                                <a href="<?= site_url('kategoriler/duzenle/' . $kategori['id']) ?>" class="btn btn-sm btn-outline-secondary">Düzenle</a>
+                            </td>
+                        </tr>
+                    <?php endforeach ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+<?php endif ?>
+
+<?= $this->endSection() ?>
