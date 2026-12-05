@@ -22,7 +22,7 @@
                     <?php foreach ($aktifKategoriler as $kategori): ?>
                         <tr>
                             <td><?= esc($kategori['name']) ?></td>
-                            <td><?= esc($kategori['urun_sayisi']) ?></td>
+                            <td><a href="<?= site_url('urunler?kategori=' . $kategori['id']) ?>"><?= esc($kategori['urun_sayisi']) ?> ürün</a></td>
                             <td class="text-end">
                                 <a href="<?= site_url('kategoriler/duzenle/' . $kategori['id']) ?>" class="btn btn-sm btn-outline-primary">Düzenle</a>
                             </td>
@@ -43,7 +43,7 @@
                     <?php foreach ($pasifKategoriler as $kategori): ?>
                         <tr>
                             <td><?= esc($kategori['name']) ?></td>
-                            <td><?= esc($kategori['urun_sayisi']) ?> ürün</td>
+                            <td><a href="<?= site_url('urunler?kategori=' . $kategori['id']) ?>" class="text-muted"><?= esc($kategori['urun_sayisi']) ?> ürün</a></td>
                             <td class="text-end">
                                 <a href="<?= site_url('kategoriler/duzenle/' . $kategori['id']) ?>" class="btn btn-sm btn-outline-secondary">Düzenle</a>
                             </td>
