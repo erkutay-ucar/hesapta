@@ -171,7 +171,7 @@ class Hesap extends BaseController
         $kalemModel = new SiparisKalemiModel();
 
         return $kalemModel
-            ->select('order_items.*, products.name AS product_name')
+            ->select('order_items.*, products.name AS product_name, products.image')
             ->join('orders', 'orders.id = order_items.order_id')
             ->join('products', 'products.id = order_items.product_id')
             ->where('orders.table_id', $masaId)
