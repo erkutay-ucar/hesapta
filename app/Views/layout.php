@@ -31,7 +31,7 @@
                 <a href="<?= site_url('cikis') ?>" class="list-group-item list-group-item-action text-danger">Çıkış</a>
             <?php endif ?>
 
-            <?php if (session('rol') === 'waiter'): ?>
+            <?php if (session('rol') === 'cashier' || session('rol') === 'waiter'): ?>
                 <a href="<?= site_url('masalar') ?>" class="list-group-item list-group-item-action">Masalar</a>
                 <a href="<?= site_url('cikis') ?>" class="list-group-item list-group-item-action text-danger">Çıkış</a>
             <?php endif ?>

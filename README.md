@@ -63,10 +63,11 @@ PHP 8.3, CodeIgniter 4 ve MySQL 8 ile yazılmıştır. Proje Docker Compose ile 
 
 ## Örnek hesaplar
 
-| Hesap | Giriş | Şifre / PIN |
+| Hesap | Giriş | PIN |
 |---|---|---|
-| Restoran yöneticisi | T.C. `11111111111` | `Yonetici123` |
+| Müdür | T.C. `11111111111` | `111111` |
 | Garson | T.C. `22222222222` | `123456` |
+| Kasiyer | T.C. `33333333333` | `123456` |
 | Mutfak ekranı | Giriş sayfasındaki Mutfak Ekranı kutusu | `654321` |
 
 ## .env dosyası

@@ -30,7 +30,7 @@ class DemoSeeder extends Seeder
             'role'          => 'manager',
             'name'          => 'Ayşe Yılmaz',
             'tc'            => '11111111111',
-            'password_hash' => password_hash('Yonetici123', PASSWORD_DEFAULT),
+            'password_hash' => password_hash('111111', PASSWORD_DEFAULT),
             'is_active'     => 1,
         ]);
 
@@ -38,6 +38,14 @@ class DemoSeeder extends Seeder
             'role'          => 'waiter',
             'name'          => 'Mehmet Demir',
             'tc'            => '22222222222',
+            'password_hash' => password_hash('123456', PASSWORD_DEFAULT),
+            'is_active'     => 1,
+        ]);
+
+        $kullaniciModel->insert([
+            'role'          => 'cashier',
+            'name'          => 'Zeynep Kaya',
+            'tc'            => '33333333333',
             'password_hash' => password_hash('123456', PASSWORD_DEFAULT),
             'is_active'     => 1,
         ]);

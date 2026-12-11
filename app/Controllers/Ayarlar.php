@@ -89,23 +89,24 @@ class Ayarlar extends BaseController
         return redirect()->to('ayarlar')->with('basari', 'Mutfak PIN\'i değiştirildi.');
     }
 
-    public function sifreKaydet()
+    public function pinKaydet()
     {
         $kurallar = [
-            'mevcut_sifre' => [
+            'mevcut_pin' => [
                 'rules'  => 'required',
-                'errors' => ['required' => 'Mevcut şifre boş bırakılamaz.'],
+                'errors' => ['required' => 'Mevcut PIN boş bırakılamaz.'],
             ],
-            'yeni_sifre' => [
-                'rules'  => 'required|min_length[8]',
+            'yeni_pin' => [
+                'rules'  => 'required|exact_length[6]|is_natural',
                 'errors' => [
-                    'required'   => 'Yeni şifre boş bırakılamaz.',
-                    'min_length' => 'Yeni şifre en az 8 karakter olmalıdır.',
+                    'required'     => 'Yeni PIN boş bırakılamaz.',
+                    'exact_length' => 'Yeni PIN 6 haneli olmalıdır.',
+                    'is_natural'   => 'Yeni PIN yalnızca rakamlardan oluşmalıdır.',
                 ],
             ],
-            'yeni_sifre_tekrar' => [
-                'rules'  => 'matches[yeni_sifre]',
-                'errors' => ['matches' => 'Yeni şifre tekrarı yeni şifre ile aynı değil.'],
+            'yeni_pin_tekrar' => [
+                'rules'  => 'matches[yeni_pin]',
+                'errors' => ['matches' => 'Yeni PIN tekrarı yeni PIN ile aynı değil.'],
             ],
         ];
 
@@ -116,14 +117,14 @@ class Ayarlar extends BaseController
         $kullaniciModel = new KullaniciModel();
         $kullanici = $kullaniciModel->find(session('kullanici_id'));
 
-        if (! password_verify($this->request->getPost('mevcut_sifre'), $kullanici['password_hash'])) {
-            return redirect()->to('ayarlar')->with('hata', 'Mevcut şifre hatalı.');
+        if (! password_verify($this->request->getPost('mevcut_pin'), $kullanici['password_hash'])) {
+            return redirect()->to('ayarlar')->with('hata', 'Mevcut PIN hatalı.');
         }
 
         $kullaniciModel->update($kullanici['id'], [
-            'password_hash' => password_hash($this->request->getPost('yeni_sifre'), PASSWORD_DEFAULT),
+            'password_hash' => password_hash($this->request->getPost('yeni_pin'), PASSWORD_DEFAULT),
         ]);
 
-        return redirect()->to('ayarlar')->with('basari', 'Şifreniz değiştirildi.');
+        return redirect()->to('ayarlar')->with('basari', 'PIN\'iniz değiştirildi.');
     }
 }

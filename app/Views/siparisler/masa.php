@@ -46,7 +46,9 @@
                         </div>
                     <?php endif ?>
 
-                    <a href="<?= site_url('masa/' . $masa['id'] . '/hesap') ?>" class="btn btn-success w-100 mt-3">Hesap / Ödeme Al</a>
+                    <?php if (session('rol') === 'manager'): ?>
+                        <a href="<?= site_url('masa/' . $masa['id'] . '/hesap') ?>" class="btn btn-success w-100 mt-3">Hesap / Ödeme Al</a>
+                    <?php endif ?>
                 <?php endif ?>
             </div>
         </div>

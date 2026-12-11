@@ -18,6 +18,15 @@
             </div>
 
             <div class="mb-3">
+                <label class="form-label">Rol</label>
+                <select name="role" class="form-select" required>
+                    <?php foreach (personel_rolleri() as $rolKodu => $rolAdi): ?>
+                        <option value="<?= $rolKodu ?>" <?= old('role', 'waiter') === $rolKodu ? 'selected' : '' ?>><?= $rolAdi ?></option>
+                    <?php endforeach ?>
+                </select>
+            </div>
+
+            <div class="mb-3">
                 <label class="form-label">PIN (6 haneli)</label>
                 <input type="password" name="pin" class="form-control" maxlength="6" inputmode="numeric" required>
             </div>

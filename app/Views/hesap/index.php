@@ -2,7 +2,7 @@
 
 <?= $this->section('icerik') ?>
 
-<a href="<?= site_url('masa/' . $masa['id']) ?>" class="btn btn-secondary btn-sm mb-3">&larr; Masaya Dön</a>
+<a href="<?= site_url('masalar') ?>" class="btn btn-secondary btn-sm mb-3">&larr; Masalar</a>
 
 <div class="row">
     <div class="col-lg-7 mb-4">

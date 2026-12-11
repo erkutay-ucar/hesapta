@@ -2,29 +2,35 @@
 
 <?= $this->section('icerik') ?>
 
-<a href="<?= site_url('personeller/ekle') ?>" class="btn btn-primary mb-3">Garson Ekle</a>
+<a href="<?= site_url('personeller/ekle') ?>" class="btn btn-primary mb-3">Personel Ekle</a>
 
-<div class="card mb-4">
-    <div class="card-header">Garsonlar</div>
+<div class="card">
     <div class="card-body">
-        <?php if (empty($aktifGarsonlar)): ?>
-            <p class="mb-0">Aktif garson yok.</p>
+        <?php if (empty($personeller)): ?>
+            <p class="mb-0">Personel yok.</p>
         <?php else: ?>
             <table class="table mb-0">
                 <thead>
                     <tr>
                         <th>Ad Soyad</th>
+                        <th>Rol</th>
                         <th>T.C. Kimlik No</th>
                         <th></th>
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach ($aktifGarsonlar as $garson): ?>
+                    <?php foreach ($personeller as $personel): ?>
                         <tr>
-                            <td><?= esc($garson['name']) ?></td>
-                            <td><?= esc($garson['tc']) ?></td>
+                            <td>
+                                <?= esc($personel['name']) ?>
+                                <?php if ($personel['is_active'] == 0): ?>
+                                    <span class="badge bg-secondary">Pasif</span>
+                                <?php endif ?>
+                            </td>
+                            <td><?= rol_adi($personel['role']) ?></td>
+                            <td><?= esc($personel['tc']) ?></td>
                             <td class="text-end">
-                                <a href="<?= site_url('personeller/duzenle/' . $garson['id']) ?>" class="btn btn-sm btn-outline-primary">Düzenle</a>
+                                <a href="<?= site_url('personeller/duzenle/' . $personel['id']) ?>" class="btn btn-sm btn-outline-primary">Düzenle</a>
                             </td>
                         </tr>
                     <?php endforeach ?>
@@ -33,33 +39,5 @@
         <?php endif ?>
     </div>
 </div>
-
-<?php if (! empty($pasifGarsonlar)): ?>
-    <div class="card">
-        <div class="card-header">Eski Personeller</div>
-        <div class="card-body">
-            <table class="table mb-0 text-muted">
-                <thead>
-                    <tr>
-                        <th>Ad Soyad</th>
-                        <th>T.C. Kimlik No</th>
-                        <th></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($pasifGarsonlar as $garson): ?>
-                        <tr>
-                            <td><?= esc($garson['name']) ?></td>
-                            <td><?= esc($garson['tc']) ?></td>
-                            <td class="text-end">
-                                <a href="<?= site_url('personeller/duzenle/' . $garson['id']) ?>" class="btn btn-sm btn-outline-secondary">Düzenle</a>
-                            </td>
-                        </tr>
-                    <?php endforeach ?>
-                </tbody>
-            </table>
-        </div>
-    </div>
-<?php endif ?>
 
 <?= $this->endSection() ?>

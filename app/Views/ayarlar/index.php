@@ -54,27 +54,27 @@
         </div>
 
         <div class="card mb-4">
-            <div class="card-header">Şifremi Değiştir</div>
+            <div class="card-header">PIN'imi Değiştir</div>
             <div class="card-body">
-                <form method="post" action="<?= site_url('ayarlar/sifre') ?>">
+                <form method="post" action="<?= site_url('ayarlar/pin') ?>">
                     <?= csrf_field() ?>
 
                     <div class="mb-3">
-                        <label class="form-label">Mevcut Şifre</label>
-                        <input type="password" name="mevcut_sifre" class="form-control" required>
+                        <label class="form-label">Mevcut PIN</label>
+                        <input type="password" name="mevcut_pin" class="form-control" required>
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Yeni Şifre</label>
-                        <input type="password" name="yeni_sifre" class="form-control" minlength="8" required>
+                        <label class="form-label">Yeni PIN (6 haneli)</label>
+                        <input type="password" name="yeni_pin" class="form-control" maxlength="6" inputmode="numeric" required>
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Yeni Şifre (Tekrar)</label>
-                        <input type="password" name="yeni_sifre_tekrar" class="form-control" minlength="8" required>
+                        <label class="form-label">Yeni PIN (Tekrar)</label>
+                        <input type="password" name="yeni_pin_tekrar" class="form-control" maxlength="6" inputmode="numeric" required>
                     </div>
 
-                    <button type="submit" class="btn btn-primary">Şifreyi Değiştir</button>
+                    <button type="submit" class="btn btn-primary">PIN'i Değiştir</button>
                 </form>
             </div>
         </div>

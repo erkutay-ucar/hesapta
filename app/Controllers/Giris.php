@@ -22,20 +22,20 @@ class Giris extends BaseController
     public function girisYap()
     {
         $tc = trim((string) $this->request->getPost('tc'));
-        $sifre = (string) $this->request->getPost('sifre');
+        $pin = (string) $this->request->getPost('pin');
 
-        if ($tc === '' || $sifre === '') {
-            return redirect()->to('giris')->with('hata', 'T.C. kimlik numarası ve PIN / şifre boş bırakılamaz.');
+        if ($tc === '' || $pin === '') {
+            return redirect()->to('giris')->with('hata', 'T.C. kimlik numarası ve PIN boş bırakılamaz.');
         }
 
         $kullaniciModel = new KullaniciModel();
         $kullanici = $kullaniciModel
             ->where('tc', $tc)
-            ->whereIn('role', ['manager', 'waiter'])
+            ->whereIn('role', array_keys(personel_rolleri()))
             ->first();
 
-        if (! $kullanici || ! password_verify($sifre, $kullanici['password_hash'])) {
-            return redirect()->to('giris')->with('hata', 'T.C. kimlik numarası veya PIN / şifre hatalı.');
+        if (! $kullanici || ! password_verify($pin, $kullanici['password_hash'])) {
+            return redirect()->to('giris')->with('hata', 'T.C. kimlik numarası veya PIN hatalı.');
         }
 
         if ($kullanici['is_active'] != 1) {

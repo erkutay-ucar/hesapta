@@ -1,12 +1,18 @@
 <?php
 
+function personel_rolleri()
+{
+    return [
+        'manager' => 'Müdür',
+        'cashier' => 'Kasiyer',
+        'waiter'  => 'Garson',
+    ];
+}
+
 function rol_adi($rol)
 {
-    $roller = [
-        'manager'        => 'Restoran Yöneticisi',
-        'waiter'         => 'Garson',
-        'kitchen'        => 'Mutfak',
-    ];
+    $roller = personel_rolleri();
+    $roller['kitchen'] = 'Mutfak';
 
     return $roller[$rol] ?? $rol;
 }
@@ -14,9 +20,10 @@ function rol_adi($rol)
 function ana_sayfa_adresi($rol)
 {
     $adresler = [
-        'manager'        => 'yonetim',
-        'waiter'         => 'masalar',
-        'kitchen'        => 'mutfak',
+        'manager' => 'yonetim',
+        'cashier' => 'masalar',
+        'waiter'  => 'masalar',
+        'kitchen' => 'mutfak',
     ];
 
     return $adresler[$rol] ?? '/';

@@ -16,7 +16,7 @@
     <div class="card">
         <div class="card-body">
             <h4 class="mb-1"><?= esc($ayar['restaurant_name']) ?></h4>
-            <p class="text-muted">Yönetici ve Garson Girişi</p>
+            <p class="text-muted">Personel Girişi</p>
 
             <?php if (session()->getFlashdata('hata')): ?>
                 <div class="alert alert-danger"><?= esc(session()->getFlashdata('hata')) ?></div>
@@ -31,8 +31,8 @@
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">PIN / Şifre</label>
-                    <input type="password" name="sifre" class="form-control" required>
+                    <label class="form-label">PIN</label>
+                    <input type="password" name="pin" class="form-control" inputmode="numeric" required>
                 </div>
 
                 <button type="submit" class="btn btn-primary w-100">Giriş Yap</button>

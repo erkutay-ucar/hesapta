@@ -16,7 +16,7 @@ class Hesap extends BaseController
         $kalemler = $this->acikKalemleriGetir($masa['id']);
 
         if (empty($kalemler)) {
-            return redirect()->to('masa/' . $masa['id'])->with('hata', 'Bu masada açık hesap yok.');
+            return redirect()->to('masalar')->with('hata', $masa['name'] . ': açık hesap yok.');
         }
 
         $odemeModel = new OdemeModel();
@@ -47,7 +47,7 @@ class Hesap extends BaseController
         $kalemler = $this->acikKalemleriGetir($masa['id']);
 
         if (empty($kalemler)) {
-            return redirect()->to('masa/' . $masa['id'])->with('hata', 'Bu masada açık hesap yok.');
+            return redirect()->to('masalar')->with('hata', $masa['name'] . ': açık hesap yok.');
         }
 
         $secilenler = $this->request->getPost('odenecek') ?? [];
