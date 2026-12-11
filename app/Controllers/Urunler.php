@@ -64,6 +64,7 @@ class Urunler extends BaseController
             return redirect()->to('urunler/ekle')->withInput()->with('hatalar', $this->validator->getErrors());
         }
 
+        $veri['image'] = $this->resmiKaydet();
         $veri['is_active'] = 1;
 
         $urunModel = new UrunModel();
@@ -99,6 +100,16 @@ class Urunler extends BaseController
 
         if (! $this->validateData($veri, $this->kurallar())) {
             return redirect()->to('urunler/duzenle/' . $urun['id'])->withInput()->with('hatalar', $this->validator->getErrors());
+        }
+
+        $yeniResim = $this->resmiKaydet();
+
+        if ($yeniResim) {
+            $this->resmiSil($urun['image']);
+            $veri['image'] = $yeniResim;
+        } elseif ($this->request->getPost('resmi_kaldir')) {
+            $this->resmiSil($urun['image']);
+            $veri['image'] = null;
         }
 
         $urunModel = new UrunModel();
@@ -158,6 +169,14 @@ class Urunler extends BaseController
                     'is_not_unique' => 'Geçersiz kategori.',
                 ],
             ],
+            'resim' => [
+                'rules'  => 'is_image[resim]|max_size[resim,2048]|mime_in[resim,image/jpeg,image/png,image/webp]',
+                'errors' => [
+                    'is_image' => 'Seçilen dosya bir resim değil.',
+                    'max_size' => 'Fotoğraf en fazla 2 MB olabilir.',
+                    'mime_in'  => 'Fotoğraf JPG, PNG veya WEBP olmalıdır.',
+                ],
+            ],
             'price' => [
                 'rules'  => 'required|decimal|greater_than[0]|less_than[100000]',
                 'errors' => [
@@ -168,6 +187,27 @@ class Urunler extends BaseController
                 ],
             ],
         ];
+    }
+
+    private function resmiKaydet()
+    {
+        $resim = $this->request->getFile('resim');
+
+        if (! $resim || ! $resim->isValid() || $resim->hasMoved()) {
+            return null;
+        }
+
+        $dosyaAdi = $resim->getRandomName();
+        $resim->move(FCPATH . 'uploads/urunler', $dosyaAdi);
+
+        return $dosyaAdi;
+    }
+
+    private function resmiSil($dosyaAdi)
+    {
+        if ($dosyaAdi && is_file(FCPATH . 'uploads/urunler/' . $dosyaAdi)) {
+            unlink(FCPATH . 'uploads/urunler/' . $dosyaAdi);
+        }
     }
 
     private function urunuBul($id)

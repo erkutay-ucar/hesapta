@@ -2,14 +2,15 @@
 
 <?= $this->section('icerik') ?>
 
-<a href="<?= site_url('personeller/ekle') ?>" class="btn btn-primary mb-3">Personel Ekle</a>
+<a href="<?= site_url('personeller/ekle') ?>" class="btn btn-primary mb-3"><i class="bi bi-plus-lg"></i> Personel Ekle</a>
 
 <div class="card">
     <div class="card-body">
         <?php if (empty($personeller)): ?>
             <p class="mb-0">Personel yok.</p>
         <?php else: ?>
-            <table class="table mb-0">
+            <div class="table-responsive">
+            <table class="table align-middle mb-0">
                 <thead>
                     <tr>
                         <th>Ad Soyad</th>
@@ -36,6 +37,7 @@
                     <?php endforeach ?>
                 </tbody>
             </table>
+            </div>
         <?php endif ?>
     </div>
 </div>

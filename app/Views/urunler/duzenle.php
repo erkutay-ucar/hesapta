@@ -7,7 +7,7 @@
         <div class="card mb-4">
             <div class="card-header">Ürün Bilgileri</div>
             <div class="card-body">
-                <form method="post" action="<?= site_url('urunler/duzenle/' . $urun['id']) ?>">
+                <form method="post" action="<?= site_url('urunler/duzenle/' . $urun['id']) ?>" enctype="multipart/form-data">
                     <?= csrf_field() ?>
 
                     <div class="mb-3">
@@ -29,6 +29,20 @@
                     <div class="mb-3">
                         <label class="form-label">Fiyat (₺)</label>
                         <input type="text" name="price" class="form-control" inputmode="decimal" value="<?= esc(old('price', number_format((float) $urun['price'], 2, ',', ''))) ?>" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Fotoğraf</label>
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <?= urun_resmi($urun) ?>
+                            <?php if ($urun['image']): ?>
+                                <div class="form-check">
+                                    <input type="checkbox" name="resmi_kaldir" value="1" class="form-check-input" id="resmiKaldir">
+                                    <label class="form-check-label" for="resmiKaldir">Fotoğrafı kaldır</label>
+                                </div>
+                            <?php endif ?>
+                        </div>
+                        <input type="file" name="resim" class="form-control" accept="image/jpeg,image/png,image/webp">
                     </div>
 
                     <div class="mb-3">

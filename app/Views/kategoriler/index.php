@@ -2,7 +2,7 @@
 
 <?= $this->section('icerik') ?>
 
-<a href="<?= site_url('kategoriler/ekle') ?>" class="btn btn-primary mb-3">Kategori Ekle</a>
+<a href="<?= site_url('kategoriler/ekle') ?>" class="btn btn-primary mb-3"><i class="bi bi-plus-lg"></i> Kategori Ekle</a>
 
 <div class="card mb-4">
     <div class="card-header">Kategoriler</div>
@@ -10,7 +10,8 @@
         <?php if (empty($aktifKategoriler)): ?>
             <p class="mb-0">Aktif kategori yok.</p>
         <?php else: ?>
-            <table class="table mb-0">
+            <div class="table-responsive">
+            <table class="table align-middle mb-0">
                 <thead>
                     <tr>
                         <th>Kategori</th>
@@ -30,6 +31,7 @@
                     <?php endforeach ?>
                 </tbody>
             </table>
+            </div>
         <?php endif ?>
     </div>
 </div>
@@ -38,7 +40,8 @@
     <div class="card">
         <div class="card-header">Pasif Kategoriler</div>
         <div class="card-body">
-            <table class="table mb-0 text-muted">
+            <div class="table-responsive">
+            <table class="table align-middle mb-0 text-muted">
                 <tbody>
                     <?php foreach ($pasifKategoriler as $kategori): ?>
                         <tr>
@@ -51,6 +54,7 @@
                     <?php endforeach ?>
                 </tbody>
             </table>
+            </div>
         </div>
     </div>
 <?php endif ?>

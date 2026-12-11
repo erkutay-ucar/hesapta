@@ -31,7 +31,7 @@ function ana_sayfa_adresi($rol)
 
 function para($tutar)
 {
-    return number_format((float) $tutar, 2, ',', '.') . ' ₺';
+    return number_format((float) $tutar, 2, ',', '.') . "\u{00A0}₺";
 }
 
 function odeme_yontemi_adi($yontem)
@@ -42,4 +42,15 @@ function odeme_yontemi_adi($yontem)
     ];
 
     return $yontemler[$yontem] ?? $yontem;
+}
+
+function urun_resmi($urun, $sinif = 'urun-resmi')
+{
+    if (! empty($urun['image'])) {
+        return '<img src="' . base_url('uploads/urunler/' . $urun['image']) . '" alt="' . esc($urun['name']) . '" class="' . $sinif . '">';
+    }
+
+    $harf = mb_strtoupper(mb_substr($urun['name'], 0, 1));
+
+    return '<div class="' . $sinif . ' urun-harfi">' . esc($harf) . '</div>';
 }

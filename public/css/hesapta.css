@@ -1,0 +1,328 @@
+:root {
+    --turuncu: #f97316;
+    --turuncu-koyu: #ea580c;
+    --turuncu-acik: #fff1e6;
+    --lacivert: #1e293b;
+    --lacivert-acik: #334155;
+    --zemin: #f4f5f7;
+}
+
+body {
+    background: var(--zemin);
+    color: #1f2937;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--turuncu);
+    --bs-btn-border-color: var(--turuncu);
+    --bs-btn-hover-bg: var(--turuncu-koyu);
+    --bs-btn-hover-border-color: var(--turuncu-koyu);
+    --bs-btn-active-bg: var(--turuncu-koyu);
+    --bs-btn-active-border-color: var(--turuncu-koyu);
+    --bs-btn-disabled-bg: var(--turuncu);
+    --bs-btn-disabled-border-color: var(--turuncu);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--turuncu-koyu);
+    --bs-btn-border-color: var(--turuncu);
+    --bs-btn-hover-bg: var(--turuncu);
+    --bs-btn-hover-border-color: var(--turuncu);
+    --bs-btn-active-bg: var(--turuncu-koyu);
+    --bs-btn-active-border-color: var(--turuncu-koyu);
+}
+
+a {
+    color: var(--turuncu-koyu);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--turuncu);
+    box-shadow: 0 0 0 0.2rem rgba(249, 115, 22, 0.2);
+}
+
+.btn,
+.form-control,
+.form-select {
+    min-height: 44px;
+}
+
+.btn-sm {
+    min-height: 36px;
+}
+
+.card {
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.card-header {
+    background: #fff;
+    border-bottom: 1px solid #eef0f3;
+    font-weight: 600;
+    border-radius: 12px 12px 0 0 !important;
+}
+
+.table > :not(caption) > * > * {
+    padding: 0.75rem 0.6rem;
+}
+
+.yan-menu {
+    width: 240px;
+    background: var(--lacivert) !important;
+    color: #fff;
+}
+
+@media (min-width: 992px) {
+    .yan-menu {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        flex-shrink: 0;
+    }
+}
+
+.yan-menu .offcanvas-header,
+.yan-menu .offcanvas-body {
+    background: var(--lacivert);
+}
+
+.marka {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+}
+
+.kullanici-bilgisi {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+}
+
+.menu-linki {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 4px;
+    border-radius: 8px;
+    color: #e2e8f0;
+    text-decoration: none;
+}
+
+.menu-linki:hover {
+    background: var(--lacivert-acik);
+    color: #fff;
+}
+
+.menu-linki.aktif {
+    background: var(--turuncu);
+    color: #fff;
+}
+
+.menu-linki.cikis {
+    color: #fca5a5;
+}
+
+.ust-bar {
+    background: var(--lacivert);
+    color: #fff;
+}
+
+.masa-karti {
+    border-radius: 12px;
+    color: #fff;
+    text-align: center;
+    padding: 1.6rem 0.5rem;
+    font-weight: 600;
+}
+
+.masa-karti .bi {
+    font-size: 1.6rem;
+}
+
+.masa-bos {
+    background: #16a34a;
+}
+
+.masa-dolu {
+    background: #dc2626;
+}
+
+a:hover > .masa-karti {
+    filter: brightness(1.08);
+}
+
+.kisayol {
+    display: block;
+    padding: 1.4rem 1rem;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    color: #1f2937;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.kisayol .bi {
+    display: block;
+    font-size: 2rem;
+    color: var(--turuncu);
+    margin-bottom: 0.4rem;
+}
+
+.kisayol:hover {
+    background: var(--turuncu-acik);
+}
+
+.urun-resmi {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.urun-harfi {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--turuncu-acik);
+    color: var(--turuncu-koyu);
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.kategori-sekmeleri {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.kategori-sekmeleri .btn {
+    white-space: nowrap;
+    border-radius: 999px;
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+}
+
+.urun-karti {
+    position: relative;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    text-align: left;
+}
+
+.urun-karti:active {
+    transform: scale(0.97);
+}
+
+.urun-karti .resim {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+.urun-karti .resim.urun-harfi {
+    display: flex;
+    font-size: 2.5rem;
+}
+
+.urun-karti .bilgi {
+    padding: 0.5rem 0.6rem;
+}
+
+.urun-karti .ad {
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.2;
+    height: 2.2em;
+    overflow: hidden;
+}
+
+.urun-karti .fiyat {
+    color: var(--turuncu-koyu);
+    font-weight: 700;
+}
+
+.urun-karti .rozet {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    min-width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--turuncu);
+    color: #fff;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.adisyon-satiri {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #eef0f3;
+}
+
+.adet-butonu {
+    width: 40px;
+    min-height: 40px;
+    padding: 0;
+    font-weight: 700;
+}
+
+.toplam-kutusu {
+    background: var(--lacivert);
+    color: #fff;
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+}
+
+@media (min-width: 992px) {
+    .adisyon {
+        position: sticky;
+        top: 1rem;
+    }
+}
+
+.alt-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1030;
+    background: #fff;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+    padding: 0.6rem 1rem;
+}
+
+.alt-bar-boslugu {
+    height: 80px;
+}
+
+.giris-zemini {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--lacivert) 0%, var(--lacivert-acik) 100%);
+}
+
+.pin-kutusu {
+    font-size: 1.4rem;
+    letter-spacing: 0.4rem;
+    text-align: center;
+}
+
+.odenecek {
+    min-width: 56px;
+    font-weight: 600;
+}

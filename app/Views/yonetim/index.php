@@ -2,11 +2,15 @@
 
 <?= $this->section('icerik') ?>
 
-<div class="card">
-    <div class="card-body">
-        Hoş geldiniz, <?= esc(session('kullanici_adi')) ?>.
-        Restoranınızın yönetim işlemleri bu panelden yapılacak.
-    </div>
+<p class="text-muted">Hoş geldiniz, <?= esc(session('kullanici_adi')) ?>.</p>
+
+<div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3">
+    <div class="col"><a href="<?= site_url('masalar') ?>" class="kisayol"><i class="bi bi-grid-3x3-gap"></i>Masalar</a></div>
+    <div class="col"><a href="<?= site_url('urunler') ?>" class="kisayol"><i class="bi bi-basket"></i>Ürünler</a></div>
+    <div class="col"><a href="<?= site_url('kategoriler') ?>" class="kisayol"><i class="bi bi-tags"></i>Kategoriler</a></div>
+    <div class="col"><a href="<?= site_url('masa-yonetimi') ?>" class="kisayol"><i class="bi bi-pencil-square"></i>Masa Yönetimi</a></div>
+    <div class="col"><a href="<?= site_url('personeller') ?>" class="kisayol"><i class="bi bi-people"></i>Personeller</a></div>
+    <div class="col"><a href="<?= site_url('ayarlar') ?>" class="kisayol"><i class="bi bi-gear"></i>Ayarlar</a></div>
 </div>
 
 <?= $this->endSection() ?>

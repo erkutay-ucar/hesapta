@@ -2,7 +2,7 @@
 
 <?= $this->section('icerik') ?>
 
-<a href="<?= site_url('urunler/ekle') ?>" class="btn btn-primary mb-3">Ürün Ekle</a>
+<a href="<?= site_url('urunler/ekle') ?>" class="btn btn-primary mb-3"><i class="bi bi-plus-lg"></i> Ürün Ekle</a>
 
 <?php if ($seciliKategori): ?>
     <div class="alert alert-info">
@@ -26,9 +26,11 @@
             <?php endif ?>
         </div>
         <div class="card-body">
-            <table class="table mb-0">
+            <div class="table-responsive">
+            <table class="table align-middle mb-0">
                 <thead>
                     <tr>
+                        <th style="width: 64px;"></th>
                         <th>Ürün</th>
                         <th class="text-end">Fiyat</th>
                         <th></th>
@@ -37,6 +39,7 @@
                 <tbody>
                     <?php foreach ($urunler as $urun): ?>
                         <tr>
+                            <td><?= urun_resmi($urun) ?></td>
                             <td>
                                 <?= esc($urun['name']) ?>
                                 <?php if ($urun['is_active'] == 0): ?>
@@ -54,6 +57,7 @@
                     <?php endforeach ?>
                 </tbody>
             </table>
+            </div>
         </div>
     </div>
 <?php endforeach ?>

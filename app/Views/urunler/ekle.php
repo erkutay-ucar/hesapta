@@ -10,7 +10,7 @@
 <?php else: ?>
     <div class="card" style="max-width: 500px;">
         <div class="card-body">
-            <form method="post" action="<?= site_url('urunler/ekle') ?>">
+            <form method="post" action="<?= site_url('urunler/ekle') ?>" enctype="multipart/form-data">
                 <?= csrf_field() ?>
 
                 <div class="mb-3">
@@ -31,6 +31,11 @@
                 <div class="mb-3">
                     <label class="form-label">Fiyat (₺)</label>
                     <input type="text" name="price" class="form-control" inputmode="decimal" placeholder="Örneğin: 45,50" value="<?= esc(old('price')) ?>" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Fotoğraf</label>
+                    <input type="file" name="resim" class="form-control" accept="image/jpeg,image/png,image/webp">
                 </div>
 
                 <div class="mb-3">

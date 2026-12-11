@@ -20,4 +20,4 @@ RUN composer install --no-dev --no-interaction --no-scripts --no-autoloader
 
 COPY . .
 RUN composer dump-autoload --optimize --no-dev \
-    && chown -R www-data:www-data writable
+    && chown -R www-data:www-data writable public/uploads

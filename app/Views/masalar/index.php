@@ -12,7 +12,7 @@
         <span class="badge bg-danger">Dolu</span>
     </p>
 
-    <div class="row">
+    <div class="row g-3">
         <?php foreach ($masalar as $masa): ?>
             <?php $dolu = in_array($masa['id'], $doluMasaIdleri); ?>
 
@@ -24,15 +24,14 @@
             }
             ?>
 
-            <div class="col-6 col-md-4 col-lg-3 mb-3">
+            <div class="col-6 col-md-4 col-xl-3">
                 <?php if ($adres): ?>
                     <a href="<?= $adres ?>" class="text-decoration-none">
                 <?php endif ?>
-                    <div class="card text-white text-center <?= $dolu ? 'bg-danger' : 'bg-success' ?>">
-                        <div class="card-body">
-                            <h5 class="card-title mb-1"><?= esc($masa['name']) ?></h5>
-                            <div><?= $dolu ? 'Dolu' : 'Boş' ?></div>
-                        </div>
+                    <div class="masa-karti <?= $dolu ? 'masa-dolu' : 'masa-bos' ?>">
+                        <i class="bi <?= $dolu ? 'bi-people-fill' : 'bi-check-circle' ?>"></i>
+                        <div class="fs-5 mt-1"><?= esc($masa['name']) ?></div>
+                        <div class="small"><?= $dolu ? 'Dolu' : 'Boş' ?></div>
                     </div>
                 <?php if ($adres): ?>
                     </a>

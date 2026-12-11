@@ -2,7 +2,7 @@
 
 <?= $this->section('icerik') ?>
 
-<a href="<?= site_url('masalar') ?>" class="btn btn-secondary btn-sm mb-3">&larr; Masalar</a>
+<a href="<?= site_url('masalar') ?>" class="btn btn-outline-secondary mb-3"><i class="bi bi-arrow-left"></i> Masalar</a>
 
 <div class="row">
     <div class="col-lg-7 mb-4">
@@ -12,47 +12,35 @@
                 <form method="post" action="<?= site_url('masa/' . $masa['id'] . '/odeme/urun') ?>" id="urunFormu" onsubmit="return confirm('Seçilen ürünlerin ödemesi alındı mı?');">
                     <?= csrf_field() ?>
 
-                    <table class="table align-middle">
-                        <thead>
-                            <tr>
-                                <th>Ürün</th>
-                                <th class="text-end">Adet</th>
-                                <th class="text-end">Birim Fiyat</th>
-                                <th class="text-end">Tutar</th>
-                                <th class="text-center" style="width: 190px;">Öde</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <?php foreach ($kalemler as $kalem): ?>
-                                <?php $odenmemis = $kalem['quantity'] - $kalem['paid_quantity']; ?>
-                                <tr class="<?= $kalem['is_cancelled'] == 1 ? 'text-decoration-line-through text-muted' : '' ?>">
-                                    <td>
-                                        <?= esc($kalem['product_name']) ?>
-                                        <?php if ($kalem['is_cancelled'] == 1): ?>
-                                            <span class="badge bg-secondary">İptal</span>
-                                        <?php elseif ($kalem['paid_quantity'] > 0): ?>
-                                            <span class="badge bg-success"><?= esc($kalem['paid_quantity']) ?> ödendi</span>
-                                        <?php endif ?>
-                                    </td>
-                                    <td class="text-end"><?= esc($kalem['quantity']) ?></td>
-                                    <td class="text-end"><?= para($kalem['unit_price']) ?></td>
-                                    <td class="text-end"><?= para($kalem['quantity'] * $kalem['unit_price']) ?></td>
-                                    <td>
-                                        <?php if ($kalem['is_cancelled'] == 0 && $odenmemis > 0): ?>
-                                            <div class="input-group">
-                                                <button type="button" class="btn btn-outline-secondary azalt">&minus;</button>
-                                                <input type="number" name="odenecek[<?= $kalem['id'] ?>]" class="form-control text-center odenecek" min="0" max="<?= $odenmemis ?>" value="0" data-fiyat="<?= esc($kalem['unit_price']) ?>">
-                                                <button type="button" class="btn btn-outline-secondary arttir">+</button>
-                                                <button type="button" class="btn btn-outline-primary hepsi">Tümü</button>
-                                            </div>
-                                        <?php endif ?>
-                                    </td>
-                                </tr>
-                            <?php endforeach ?>
-                        </tbody>
-                    </table>
+                    <?php foreach ($kalemler as $kalem): ?>
+                        <?php $odenmemis = $kalem['quantity'] - $kalem['paid_quantity']; ?>
+                        <div class="adisyon-satiri d-flex flex-wrap justify-content-between align-items-center gap-2 <?= $kalem['is_cancelled'] == 1 ? 'text-decoration-line-through text-muted' : '' ?>">
+                            <div>
+                                <div class="fw-semibold">
+                                    <?= esc($kalem['product_name']) ?>
+                                    <?php if ($kalem['is_cancelled'] == 1): ?>
+                                        <span class="badge bg-secondary">İptal</span>
+                                    <?php elseif ($kalem['paid_quantity'] > 0): ?>
+                                        <span class="badge bg-success"><?= esc($kalem['paid_quantity']) ?> ödendi</span>
+                                    <?php endif ?>
+                                </div>
+                                <div class="small text-muted">
+                                    <?= esc($kalem['quantity']) ?> x <?= para($kalem['unit_price']) ?> = <?= para($kalem['quantity'] * $kalem['unit_price']) ?>
+                                </div>
+                            </div>
 
-                    <table class="table table-sm mb-3">
+                            <?php if ($kalem['is_cancelled'] == 0 && $odenmemis > 0): ?>
+                                <div class="input-group" style="width: auto;">
+                                    <button type="button" class="btn btn-outline-secondary azalt">&minus;</button>
+                                    <input type="number" name="odenecek[<?= $kalem['id'] ?>]" class="form-control text-center odenecek" style="max-width: 64px;" min="0" max="<?= $odenmemis ?>" value="0" data-fiyat="<?= esc($kalem['unit_price']) ?>">
+                                    <button type="button" class="btn btn-outline-secondary arttir">+</button>
+                                    <button type="button" class="btn btn-outline-primary hepsi">Tümü</button>
+                                </div>
+                            <?php endif ?>
+                        </div>
+                    <?php endforeach ?>
+
+                    <table class="table table-sm mt-3 mb-3">
                         <tr>
                             <td>Toplam</td>
                             <td class="text-end"><?= para($toplamTutar) ?></td>
@@ -68,26 +56,26 @@
                     </table>
 
                     <div class="border rounded p-3">
-                        <strong>Ödeme al</strong>
-
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <div>Seçilen tutar: <strong id="secilenTutar">0,00 ₺</strong></div>
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <div>Seçilen tutar: <strong class="fs-5" id="secilenTutar">0,00 ₺</strong></div>
                             <div>
                                 <button type="button" class="btn btn-outline-primary" id="tumunuSec">Tümünü Seç</button>
                                 <button type="button" class="btn btn-outline-secondary" id="temizle">Temizle</button>
                             </div>
                         </div>
 
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" name="method" id="urunNakit" value="cash" required>
-                            <label class="form-check-label" for="urunNakit">Nakit</label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" name="method" id="urunKart" value="card" required>
-                            <label class="form-check-label" for="urunKart">Kart</label>
+                        <div class="row g-2 mb-2">
+                            <div class="col-6">
+                                <input type="radio" class="btn-check" name="method" id="urunNakit" value="cash" required>
+                                <label class="btn btn-outline-success btn-lg w-100" for="urunNakit"><i class="bi bi-cash-stack"></i> Nakit</label>
+                            </div>
+                            <div class="col-6">
+                                <input type="radio" class="btn-check" name="method" id="urunKart" value="card" required>
+                                <label class="btn btn-outline-primary btn-lg w-100" for="urunKart"><i class="bi bi-credit-card"></i> Kart</label>
+                            </div>
                         </div>
 
-                        <button type="submit" class="btn btn-primary mt-2 w-100">Seçilenleri Öde</button>
+                        <button type="submit" class="btn btn-primary btn-lg w-100"><i class="bi bi-check2-circle"></i> Seçilenleri Öde</button>
                     </div>
                 </form>
             </div>

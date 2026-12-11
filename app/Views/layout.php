@@ -6,40 +6,74 @@
     <title><?= esc($baslik ?? 'Hesapta') ?> - Hesapta</title>
     <link rel="icon" href="<?= base_url('favicon.ico?v=3') ?>">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="<?= base_url('css/hesapta.css') ?>" rel="stylesheet">
 </head>
-<body class="bg-light">
-<div class="d-flex" style="min-height: 100vh;">
-    <div class="bg-white border-end p-3" style="width: 230px;">
-        <img src="<?= base_url('img/logo.png') ?>" alt="Hesapta" class="img-fluid mb-2" style="max-width: 150px;">
-        <div class="small text-muted mb-3">
-            <?php if (session('restoran_adi')): ?>
-                <strong><?= esc(session('restoran_adi')) ?></strong><br>
-            <?php endif ?>
-            <?= esc(session('kullanici_adi')) ?><br>
-            <?= esc(rol_adi(session('rol'))) ?>
+<body>
+<?php
+$menu = [];
+
+if (session('rol') === 'manager') {
+    $menu = [
+        ['yonetim', 'Ana Sayfa', 'bi-house'],
+        ['masalar', 'Masalar', 'bi-grid-3x3-gap'],
+        ['masa-yonetimi', 'Masa Yönetimi', 'bi-pencil-square'],
+        ['kategoriler', 'Kategoriler', 'bi-tags'],
+        ['urunler', 'Ürünler', 'bi-basket'],
+        ['personeller', 'Personeller', 'bi-people'],
+        ['ayarlar', 'Ayarlar', 'bi-gear'],
+    ];
+}
+
+if (session('rol') === 'cashier' || session('rol') === 'waiter') {
+    $menu = [
+        ['masalar', 'Masalar', 'bi-grid-3x3-gap'],
+    ];
+}
+?>
+
+<div class="ust-bar d-lg-none d-flex align-items-center px-3 py-2">
+    <button class="btn btn-outline-light me-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#yanMenu">
+        <i class="bi bi-list"></i>
+    </button>
+    <img src="<?= base_url('img/amblem-beyaz.png') ?>" alt="" style="height: 28px;" class="me-2">
+    <strong><?= esc($baslik ?? 'Hesapta') ?></strong>
+</div>
+
+<div class="d-flex">
+    <div class="yan-menu offcanvas-lg offcanvas-start" tabindex="-1" id="yanMenu">
+        <div class="offcanvas-header pb-0">
+            <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="offcanvas" data-bs-target="#yanMenu"></button>
         </div>
 
-        <div class="list-group">
-            <?php if (session('rol') === 'manager'): ?>
-                <a href="<?= site_url('yonetim') ?>" class="list-group-item list-group-item-action">Ana Sayfa</a>
-                <a href="<?= site_url('masalar') ?>" class="list-group-item list-group-item-action">Masalar</a>
-                <a href="<?= site_url('masa-yonetimi') ?>" class="list-group-item list-group-item-action">Masa Yönetimi</a>
-                <a href="<?= site_url('kategoriler') ?>" class="list-group-item list-group-item-action">Kategoriler</a>
-                <a href="<?= site_url('urunler') ?>" class="list-group-item list-group-item-action">Ürünler</a>
-                <a href="<?= site_url('personeller') ?>" class="list-group-item list-group-item-action">Personeller</a>
-                <a href="<?= site_url('ayarlar') ?>" class="list-group-item list-group-item-action">Ayarlar</a>
-                <a href="<?= site_url('cikis') ?>" class="list-group-item list-group-item-action text-danger">Çıkış</a>
-            <?php endif ?>
+        <div class="offcanvas-body d-flex flex-column p-3">
+            <a href="<?= site_url(ana_sayfa_adresi(session('rol'))) ?>" class="marka mb-3">
+                <img src="<?= base_url('img/amblem-beyaz.png') ?>" alt="" style="height: 32px;" class="me-1"> hesapta
+            </a>
 
-            <?php if (session('rol') === 'cashier' || session('rol') === 'waiter'): ?>
-                <a href="<?= site_url('masalar') ?>" class="list-group-item list-group-item-action">Masalar</a>
-                <a href="<?= site_url('cikis') ?>" class="list-group-item list-group-item-action text-danger">Çıkış</a>
-            <?php endif ?>
+            <div class="kullanici-bilgisi mb-3">
+                <?php if (session('restoran_adi')): ?>
+                    <div class="fw-semibold text-white"><?= esc(session('restoran_adi')) ?></div>
+                <?php endif ?>
+                <?= esc(session('kullanici_adi')) ?> &middot; <?= esc(rol_adi(session('rol'))) ?>
+            </div>
+
+            <nav class="w-100">
+                <?php foreach ($menu as $link): ?>
+                    <a href="<?= site_url($link[0]) ?>" class="menu-linki <?= url_is($link[0] . '*') ? 'aktif' : '' ?>">
+                        <i class="bi <?= $link[2] ?>"></i> <?= $link[1] ?>
+                    </a>
+                <?php endforeach ?>
+
+                <a href="<?= site_url('cikis') ?>" class="menu-linki cikis mt-3">
+                    <i class="bi bi-box-arrow-right"></i> Çıkış
+                </a>
+            </nav>
         </div>
     </div>
 
-    <div class="flex-grow-1 p-4">
-        <h3 class="mb-4"><?= esc($baslik ?? '') ?></h3>
+    <main class="flex-grow-1 p-3 p-lg-4" style="min-width: 0;">
+        <h3 class="mb-4 d-none d-lg-block"><?= esc($baslik ?? '') ?></h3>
 
         <?php if (session()->getFlashdata('basari')): ?>
             <div class="alert alert-success"><?= esc(session()->getFlashdata('basari')) ?></div>
@@ -58,7 +92,9 @@
         <?php endif ?>
 
         <?= $this->renderSection('icerik') ?>
-    </div>
+    </main>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

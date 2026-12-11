@@ -12,6 +12,8 @@ services:
       database_default_password: ${DB_PASSWORD}
       database_default_DBDriver: MySQLi
       database_default_port: 3306
+    volumes:
+      - urun_resimleri:/var/www/html/public/uploads/urunler
     depends_on:
       db:
         condition: service_healthy
@@ -47,3 +49,4 @@ services:
 
 volumes:
   db_verisi:
+  urun_resimleri:
