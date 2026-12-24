@@ -13,13 +13,28 @@ class Masalar extends BaseController
         $masalar = $masaModel->where('is_active', 1)->orderBy('name')->findAll();
 
         $siparisModel = new SiparisModel();
-        $acikSiparisler = $siparisModel->select('table_id')->where('is_closed', 0)->findAll();
-        $doluMasaIdleri = array_column($acikSiparisler, 'table_id');
+        $acikSiparisler = $siparisModel->select('table_id, status')->where('is_closed', 0)->findAll();
+
+        $doluMasaIdleri = [];
+        $mutfaktakiMasaIdleri = [];
+        $hazirMasaIdleri = [];
+
+        foreach ($acikSiparisler as $siparis) {
+            $doluMasaIdleri[] = $siparis['table_id'];
+
+            if ($siparis['status'] === 'preparing') {
+                $mutfaktakiMasaIdleri[] = $siparis['table_id'];
+            } else {
+                $hazirMasaIdleri[] = $siparis['table_id'];
+            }
+        }
 
         return view('masalar/index', [
-            'baslik'         => 'Masalar',
-            'masalar'        => $masalar,
-            'doluMasaIdleri' => $doluMasaIdleri,
+            'baslik'               => 'Masalar',
+            'masalar'              => $masalar,
+            'doluMasaIdleri'       => $doluMasaIdleri,
+            'mutfaktakiMasaIdleri' => $mutfaktakiMasaIdleri,
+            'hazirMasaIdleri'      => $hazirMasaIdleri,
         ]);
     }
 }

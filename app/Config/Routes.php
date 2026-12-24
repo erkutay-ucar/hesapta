@@ -12,6 +12,8 @@ $routes->get('cikis', 'Giris::cikis');
 $routes->get('yonetim', 'Yonetim::index', ['filter' => ['auth', 'rol:manager']]);
 $routes->get('masalar', 'Masalar::index', ['filter' => ['auth', 'rol:manager,cashier,waiter']]);
 $routes->get('mutfak', 'Mutfak::index', ['filter' => ['auth', 'rol:kitchen']]);
+$routes->get('mutfak/siparisler', 'Mutfak::siparisler', ['filter' => ['auth', 'rol:kitchen']]);
+$routes->post('mutfak/hazir/(:num)', 'Mutfak::hazir/$1', ['filter' => ['auth', 'rol:kitchen']]);
 $routes->get('ayarlar', 'Ayarlar::index', ['filter' => ['auth', 'rol:manager']]);
 $routes->post('ayarlar/restoran', 'Ayarlar::restoranKaydet', ['filter' => ['auth', 'rol:manager']]);
 $routes->post('ayarlar/mutfak-pin', 'Ayarlar::mutfakPinKaydet', ['filter' => ['auth', 'rol:manager']]);
@@ -31,6 +33,8 @@ $routes->post('masa-yonetimi/durum/(:num)', 'MasaYonetimi::durumDegistir/$1', ['
 $routes->post('masa-yonetimi/sil/(:num)', 'MasaYonetimi::sil/$1', ['filter' => ['auth', 'rol:manager']]);
 $routes->get('masa/(:num)', 'Siparisler::masa/$1', ['filter' => ['auth', 'rol:manager,waiter']]);
 $routes->post('masa/(:num)/siparis', 'Siparisler::kaydet/$1', ['filter' => ['auth', 'rol:manager,waiter']]);
+$routes->post('masa/(:num)/iptal/(:num)', 'Siparisler::iptal/$1/$2', ['filter' => ['auth', 'rol:manager,waiter']]);
+$routes->get('aktif-siparisler', 'Siparisler::aktif', ['filter' => ['auth', 'rol:manager']]);
 $routes->get('masa/(:num)/hesap', 'Hesap::index/$1', ['filter' => ['auth', 'rol:manager,cashier']]);
 $routes->post('masa/(:num)/odeme/urun', 'Hesap::urunleriOde/$1', ['filter' => ['auth', 'rol:manager,cashier']]);
 $routes->get('kategoriler', 'Kategoriler::index', ['filter' => ['auth', 'rol:manager']]);

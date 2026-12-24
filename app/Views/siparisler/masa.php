@@ -65,19 +65,40 @@
                     <h6 class="text-muted mt-4">Masadaki Siparişler</h6>
 
                     <?php foreach ($siparisler as $siparis): ?>
-                        <div class="small text-muted mt-2">
-                            Sipariş #<?= esc($siparis['id']) ?> &middot; <?= date('H:i', strtotime($siparis['created_at'])) ?>
+                        <div class="d-flex justify-content-between align-items-center small text-muted mt-3">
+                            <span>Sipariş #<?= esc($siparis['id']) ?> &middot; <?= date('H:i', strtotime($siparis['created_at'])) ?></span>
+                            <?php if ($siparis['status'] === 'preparing'): ?>
+                                <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split"></i> Hazırlanıyor</span>
+                            <?php else: ?>
+                                <span class="badge bg-success"><i class="bi bi-bell-fill"></i> Hazır</span>
+                            <?php endif ?>
                         </div>
 
                         <?php foreach ($siparis['kalemler'] as $kalem): ?>
-                            <div class="d-flex justify-content-between adisyon-satiri <?= $kalem['is_cancelled'] == 1 ? 'text-decoration-line-through text-muted' : '' ?>">
-                                <div>
+                            <div class="d-flex justify-content-between align-items-center gap-2 adisyon-satiri">
+                                <div class="<?= $kalem['is_cancelled'] == 1 ? 'text-decoration-line-through text-muted' : '' ?>">
                                     <?= esc($kalem['quantity']) ?> x <?= esc($kalem['product_name']) ?>
                                     <?php if ($kalem['note']): ?>
                                         <div class="small text-muted"><?= esc($kalem['note']) ?></div>
                                     <?php endif ?>
                                 </div>
-                                <div><?= para($kalem['quantity'] * $kalem['unit_price']) ?></div>
+
+                                <div class="d-flex align-items-center gap-2">
+                                    <?php if ($kalem['is_cancelled'] == 1): ?>
+                                        <span class="badge bg-secondary">İptal</span>
+                                    <?php else: ?>
+                                        <span class="text-nowrap"><?= para($kalem['quantity'] * $kalem['unit_price']) ?></span>
+
+                                        <?php if ($kalem['paid_quantity'] == 0): ?>
+                                            <form method="post" action="<?= site_url('masa/' . $masa['id'] . '/iptal/' . $kalem['id']) ?>" onsubmit="return confirm('<?= esc($kalem['quantity'] . ' x ' . $kalem['product_name'], 'js') ?> iptal edilsin mi?');">
+                                                <?= csrf_field() ?>
+                                                <button type="submit" class="btn btn-sm btn-outline-danger" title="İptal et"><i class="bi bi-x-lg"></i></button>
+                                            </form>
+                                        <?php else: ?>
+                                            <span class="badge bg-success">Ödendi</span>
+                                        <?php endif ?>
+                                    <?php endif ?>
+                                </div>
                             </div>
                         <?php endforeach ?>
                     <?php endforeach ?>

@@ -32,6 +32,12 @@
                         <i class="bi <?= $dolu ? 'bi-people-fill' : 'bi-check-circle' ?>"></i>
                         <div class="fs-5 mt-1"><?= esc($masa['name']) ?></div>
                         <div class="small"><?= $dolu ? 'Dolu' : 'Boş' ?></div>
+
+                        <?php if (in_array($masa['id'], $mutfaktakiMasaIdleri)): ?>
+                            <span class="badge bg-warning text-dark mt-2"><i class="bi bi-hourglass-split"></i> Mutfakta</span>
+                        <?php elseif (in_array($masa['id'], $hazirMasaIdleri)): ?>
+                            <span class="badge bg-light text-success mt-2"><i class="bi bi-bell-fill"></i> Hazır</span>
+                        <?php endif ?>
                     </div>
                 <?php if ($adres): ?>
                     </a>

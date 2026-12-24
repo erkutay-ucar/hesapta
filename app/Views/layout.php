@@ -17,6 +17,7 @@ if (session('rol') === 'manager') {
     $menu = [
         ['yonetim', 'Ana Sayfa', 'bi-house'],
         ['masalar', 'Masalar', 'bi-grid-3x3-gap'],
+        ['aktif-siparisler', 'Aktif Siparişler', 'bi-list-check'],
         ['masa-yonetimi', 'Masa Yönetimi', 'bi-pencil-square'],
         ['kategoriler', 'Kategoriler', 'bi-tags'],
         ['urunler', 'Ürünler', 'bi-basket'],
