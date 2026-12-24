@@ -37,6 +37,9 @@ $routes->post('masa/(:num)/iptal/(:num)', 'Siparisler::iptal/$1/$2', ['filter' =
 $routes->get('aktif-siparisler', 'Siparisler::aktif', ['filter' => ['auth', 'rol:manager']]);
 $routes->get('gecmis-siparisler', 'GecmisSiparisler::index', ['filter' => ['auth', 'rol:manager']]);
 $routes->get('gecmis-siparisler/(:num)', 'GecmisSiparisler::detay/$1', ['filter' => ['auth', 'rol:manager']]);
+$routes->get('qr-menu', 'QrMenu::index', ['filter' => ['auth', 'rol:manager']]);
+$routes->get('qr-menu/indir', 'QrMenu::indir', ['filter' => ['auth', 'rol:manager']]);
+$routes->get('menu', 'Menu::index');
 $routes->get('masa/(:num)/hesap', 'Hesap::index/$1', ['filter' => ['auth', 'rol:manager,cashier']]);
 $routes->post('masa/(:num)/odeme/urun', 'Hesap::urunleriOde/$1', ['filter' => ['auth', 'rol:manager,cashier']]);
 $routes->get('kategoriler', 'Kategoriler::index', ['filter' => ['auth', 'rol:manager']]);

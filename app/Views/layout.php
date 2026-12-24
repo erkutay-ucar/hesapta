@@ -23,6 +23,7 @@ if (session('rol') === 'manager') {
         ['kategoriler', 'Kategoriler', 'bi-tags'],
         ['urunler', 'Ürünler', 'bi-basket'],
         ['personeller', 'Personeller', 'bi-people'],
+        ['qr-menu', 'QR Menü', 'bi-qr-code'],
         ['ayarlar', 'Ayarlar', 'bi-gear'],
     ];
 }

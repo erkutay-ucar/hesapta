@@ -326,3 +326,21 @@ a:hover > .masa-karti {
     min-width: 56px;
     font-weight: 600;
 }
+
+.menu-sekmeleri {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.menu-basligi {
+    scroll-margin-top: 70px;
+}
+
+.menu-resmi {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+}

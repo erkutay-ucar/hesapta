@@ -12,6 +12,7 @@
     <div class="col"><a href="<?= site_url('kategoriler') ?>" class="kisayol"><i class="bi bi-tags"></i>Kategoriler</a></div>
     <div class="col"><a href="<?= site_url('masa-yonetimi') ?>" class="kisayol"><i class="bi bi-pencil-square"></i>Masa Yönetimi</a></div>
     <div class="col"><a href="<?= site_url('personeller') ?>" class="kisayol"><i class="bi bi-people"></i>Personeller</a></div>
+    <div class="col"><a href="<?= site_url('qr-menu') ?>" class="kisayol"><i class="bi bi-qr-code"></i>QR Menü</a></div>
     <div class="col"><a href="<?= site_url('ayarlar') ?>" class="kisayol"><i class="bi bi-gear"></i>Ayarlar</a></div>
 </div>
 
