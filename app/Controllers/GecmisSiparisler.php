@@ -102,8 +102,7 @@ class GecmisSiparisler extends BaseController
         if (! empty($siparisler)) {
             $kalemModel = new SiparisKalemiModel();
             $kalemler = $kalemModel
-                ->select('order_items.*, products.name AS product_name, users.name AS garson_adi')
-                ->join('products', 'products.id = order_items.product_id')
+                ->select('order_items.*, users.name AS garson_adi')
                 ->join('orders', 'orders.id = order_items.order_id')
                 ->join('users', 'users.id = orders.user_id', 'left')
                 ->whereIn('order_items.order_id', array_column($siparisler, 'id'))

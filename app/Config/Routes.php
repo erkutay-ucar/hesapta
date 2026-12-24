@@ -54,3 +54,4 @@ $routes->post('urunler/ekle', 'Urunler::kaydet', ['filter' => ['auth', 'rol:mana
 $routes->get('urunler/duzenle/(:num)', 'Urunler::duzenle/$1', ['filter' => ['auth', 'rol:manager']]);
 $routes->post('urunler/duzenle/(:num)', 'Urunler::guncelle/$1', ['filter' => ['auth', 'rol:manager']]);
 $routes->post('urunler/durum/(:num)', 'Urunler::durumDegistir/$1', ['filter' => ['auth', 'rol:manager']]);
+$routes->post('urunler/sil/(:num)', 'Urunler::sil/$1', ['filter' => ['auth', 'rol:manager']]);

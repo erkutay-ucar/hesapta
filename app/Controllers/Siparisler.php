@@ -23,8 +23,6 @@ class Siparisler extends BaseController
 
         foreach ($siparisler as $sira => $siparis) {
             $kalemler = $kalemModel
-                ->select('order_items.*, products.name AS product_name')
-                ->join('products', 'products.id = order_items.product_id')
                 ->where('order_items.order_id', $siparis['id'])
                 ->orderBy('order_items.id')
                 ->findAll();
@@ -114,6 +112,7 @@ class Siparisler extends BaseController
             $kalemModel->insert([
                 'order_id'     => $siparisId,
                 'product_id'   => $urun['id'],
+                'product_name' => $urun['name'],
                 'quantity'     => $secilenler[$urun['id']],
                 'unit_price'   => $urun['price'],
                 'note'         => $not === '' ? null : mb_substr($not, 0, 255),
@@ -136,9 +135,8 @@ class Siparisler extends BaseController
 
         $kalemModel = new SiparisKalemiModel();
         $kalem = $kalemModel
-            ->select('order_items.*, products.name AS product_name')
+            ->select('order_items.*')
             ->join('orders', 'orders.id = order_items.order_id')
-            ->join('products', 'products.id = order_items.product_id')
             ->where('order_items.id', $kalemId)
             ->where('orders.table_id', $masa['id'])
             ->where('orders.is_closed', 0)
@@ -200,8 +198,6 @@ class Siparisler extends BaseController
             }
 
             $kalemler = $kalemModel
-                ->select('order_items.*, products.name AS product_name')
-                ->join('products', 'products.id = order_items.product_id')
                 ->where('order_items.order_id', $siparis['id'])
                 ->findAll();
 

@@ -72,6 +72,16 @@
                 </form>
             </div>
         </div>
+
+        <div class="card mb-4">
+            <div class="card-header">Ürünü Sil</div>
+            <div class="card-body">
+                <form method="post" action="<?= site_url('urunler/sil/' . $urun['id']) ?>" onsubmit="return confirm('<?= esc($urun['name'], 'js') ?> silinsin mi?');">
+                    <?= csrf_field() ?>
+                    <button type="submit" class="btn btn-outline-danger"><i class="bi bi-trash"></i> Ürünü Sil</button>
+                </form>
+            </div>
+        </div>
     </div>
 </div>
 

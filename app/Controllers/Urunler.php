@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\KategoriModel;
+use App\Models\SiparisKalemiModel;
 use App\Models\UrunModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 
@@ -134,6 +135,29 @@ class Urunler extends BaseController
         $urunModel->update($urun['id'], ['is_active' => $yeniDurum]);
 
         return redirect()->to('urunler')->with('basari', $mesaj);
+    }
+
+    public function sil($id)
+    {
+        $urun = $this->urunuBul($id);
+
+        $kalemModel = new SiparisKalemiModel();
+        $acikSiparisteVar = $kalemModel
+            ->join('orders', 'orders.id = order_items.order_id')
+            ->where('order_items.product_id', $urun['id'])
+            ->where('orders.is_closed', 0)
+            ->countAllResults();
+
+        if ($acikSiparisteVar > 0) {
+            return redirect()->to('urunler/duzenle/' . $urun['id'])->with('hata', $urun['name'] . ' açık bir hesapta olduğu için silinemez.');
+        }
+
+        $this->resmiSil($urun['image']);
+
+        $urunModel = new UrunModel();
+        $urunModel->delete($urun['id']);
+
+        return redirect()->to('urunler')->with('basari', $urun['name'] . ' silindi.');
     }
 
     private function formVerisi()

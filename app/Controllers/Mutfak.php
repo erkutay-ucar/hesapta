@@ -29,8 +29,7 @@ class Mutfak extends BaseController
 
         foreach ($siparisler as $siparis) {
             $kalemler = $kalemModel
-                ->select('order_items.quantity, order_items.note, order_items.is_cancelled, products.name AS urun_adi')
-                ->join('products', 'products.id = order_items.product_id')
+                ->select('order_items.quantity, order_items.note, order_items.is_cancelled, order_items.product_name AS urun_adi')
                 ->where('order_items.order_id', $siparis['id'])
                 ->orderBy('order_items.id')
                 ->findAll();
